@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Add Student{% endblock %}
+{% block content %}
+<main class="container py-4">
+  <section class="card"><div class="card-body">
+    <h1 class="h4">{% if request.resolver_match.url_name == "edit_student" %}Edit Student{% else %}Student Registration{% endif %}</h1>
+    <form method="post" class="row g-3" novalidate>
+      <div class="col-12"><label class="form-label" for="sid">Student ID</label><input class="form-control" id="sid" value="{{ student_id }}" readonly></div>
+      {% include "_fields.html" %}
+      <div class="col-12">
+        <button class="btn btn-navy me-2">{% if request.resolver_match.url_name == "edit_student" %}Update Student{% else %}Save Student{% endif %}</button>
+        <a class="btn btn-outline-secondary" href="{{ request.path }}">Clear Form</a>
+      </div>
+    </form>
+  </div></section>
+</main>
+{% endblock %}

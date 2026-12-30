@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<main class="container py-4">
+  <section class="card mb-4"><div class="card-body">
+    <h1 class="h4">{% if editing %}Edit Course{% else %}Add Course{% endif %}</h1>
+    <form method="post" class="row g-3" novalidate>
+      {% include "_fields.html" %}
+      <div class="col-12"><button class="btn btn-navy me-2">{% if editing %}Update Course{% else %}Add Course{% endif %}</button><a class="btn btn-outline-secondary" href="{% url 'courses' %}">Clear Form</a></div>
+    </form>
+  </div></section>
+  <section class="card"><div class="card-body">
+    <h2 class="h4">Courses</h2>
+    <div class="table-responsive"><table class="table table-hover align-middle">
+      <thead><tr><th>Code</th><th>Course Name</th><th>Department</th><th>Duration</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for c in courses %}
+        <tr><td>{{ c.code }}</td><td>{{ c.name }}</td><td>{{ c.department }}</td><td>{{ c.duration }} years</td>
+          <td><button class="btn btn-sm btn-outline-primary" data-view="{{ c.code }}">View</button>
+            <a class="btn btn-sm btn-outline-warning" href="{% url 'edit_course' c.code %}">Edit</a>
+            <button class="btn btn-sm btn-outline-danger" data-remove="{% url 'delete_course' c.code %}" data-name="{{ c.name }}">Delete</button></td></tr>
+        {% empty %}<tr><td colspan="5" class="text-center text-muted">No courses yet. Add one above.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div></section>
+</main>
+{{ courses|json_script:"records-data" }}
+{% include "_modals.html" %}
+{% endblock %}
